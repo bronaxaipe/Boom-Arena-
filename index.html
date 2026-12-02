@@ -44,7 +44,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;touch-action:none
 .lane{position:relative;overflow:hidden;border-radius:12px;background:rgba(255,255,255,.08);padding:8px 0;margin:8px 0}
 .lane::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ffd23f;z-index:2}
 .strip{display:flex;gap:6px;will-change:transform}
-</style></head><body>
+@media (orientation:landscape) and (max-height:620px){
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+#wrap{max-width:calc((100vh - 70px)*1.1818 + 20px)}
+#hint{display:none}
+#pads.one{--s:40px}
+body.ig #pads{position:fixed;left:0;right:0;bottom:6px;width:auto;max-width:none;padding:0 10px;pointer-events:none;z-index:4}
+body.ig #pads .pad>*{pointer-events:auto}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9737458944477275"
+     crossorigin="anonymous"></script>
+</head><body>
 <div id="top"><div id="sc"></div><div><button class="b" id="m">Меню</button> <button class="b" id="r">Заново</button></div></div>
 <div id="wrap"><canvas id="c"></canvas><div id="ov"><div id="msg"></div><button class="b" id="again" style="background:var(--acc);color:#fff;font-size:18px">Ещё раунд</button><button class="b" id="tomenu" style="font-size:16px">В меню</button><button class="b" id="dbl" style="display:none;background:#ffd23f;color:#222;font-size:16px">📺 Удвоить награду</button></div></div>
 <div id="pads"></div>
@@ -225,7 +236,7 @@ function settings(){
  view(0);$('pads').style.display='';pads();
  const st=S.set,rg=(k,l,mn,mx)=>'<h2>'+l+': '+st[k]+'</h2><input type="range" data-r="'+k+'" min="'+mn+'" max="'+mx+'" value="'+st[k]+'" style="width:100%">',
   ch=(k,v,t)=>'<button class="ch'+(st[k]==v?' on':'')+'" data-a="set" data-k="'+k+'" data-v="'+v+'">'+t+'</button>';
- $('ui').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><button class="b" data-a="back">← Назад</button><span style="color:var(--mut);font-size:13px">↑ проверь управление здесь</span></div><h2>Язык / Język</h2><div class="row"><button class="ch'+(LG=='ru'?' on':'')+'" data-a="lang" data-v="ru">Русский</button><button class="ch'+(LG=='pl'?' on':'')+'" data-a="lang" data-v="pl">Polski</button></div><h2>Тип</h2><div class="row">'+ch('joy',0,'Крестовина')+ch('joy',1,'Джойстик')+'</div><h2>Где бомба</h2><div class="row">'+ch('left',0,'Справа')+ch('left',1,'Слева')+'</div>'+rg('size','Размер управления',36,64)+rg('bomb','Размер бомбы',50,110)+rg('op','Прозрачность, %',40,100)+'<button class="go" style="background:var(--btn);color:var(--fg)" data-a="reset">Сбросить</button>';
+ $('ui').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><button class="b" data-a="back">← Назад</button><span style="color:var(--mut);font-size:13px">↑ проверь управление здесь</span></div><h2>Язык / Język</h2><div class="row"><button class="ch'+(LG=='ru'?' on':'')+'" data-a="lang" data-v="ru">Русский</button><button class="ch'+(LG=='pl'?' on':'')+'" data-a="lang" data-v="pl">Polski</button><button class="ch'+(LG=='en'?' on':'')+'" data-a="lang" data-v="en">English</button></div><h2>Тип</h2><div class="row">'+ch('joy',0,'Крестовина')+ch('joy',1,'Джойстик')+'</div><h2>Где бомба</h2><div class="row">'+ch('left',0,'Справа')+ch('left',1,'Слева')+'</div>'+rg('size','Размер управления',36,64)+rg('bomb','Размер бомбы',50,110)+rg('op','Прозрачность, %',40,100)+'<button class="go" style="background:var(--btn);color:var(--fg)" data-a="reset">Сбросить</button>';
 }
 function pads(){
  const P=$('pads');P.innerHTML='';P.className=mode==1?'one':'';
@@ -240,7 +251,7 @@ function pads(){
    dp.appendChild(b)});
   const bm=document.createElement('button');bm.className='bm';bm.textContent='💣';bm.style.background=COL[i];
   bm.onpointerdown=e=>{e.preventDefault();inp[i].bomb=1};
-  if(mode==1){const st=S.set;bm.style.width=bm.style.height=st.bomb+'px';bm.style.fontSize=st.bomb*.4+'px';pd.style.width='100%';pd.style.justifyContent='space-between';if(st.left)pd.style.flexDirection='row-reverse';dp.style.setProperty('--s',st.size+'px');P.style.opacity=st.op/100;pd.append(st.joy?joy(i,st.size*3+6):dp,bm)}else pd.append(dp,bm);P.appendChild(pd);
+  if(mode==1){const st=S.set;bm.style.width=bm.style.height='min('+st.bomb+'px,19vh)';bm.style.fontSize=st.bomb*.4+'px';pd.style.width='100%';pd.style.justifyContent='space-between';if(st.left)pd.style.flexDirection='row-reverse';dp.style.setProperty('--s','min('+st.size+'px,11vh)');P.style.opacity=st.op/100;pd.append(st.joy?joy(i,Math.min(st.size*3+6,innerHeight*.36)):dp,bm)}else pd.append(dp,bm);P.appendChild(pd);
  }
  
  $('hint').textContent=(mode==1?'Ты — синий, бот — красный. На клавиатуре: WASD или стрелки, пробел — бомба.':'Синий: WASD и пробел. Красный: стрелки и Enter.')+' R — длиннее взрыв, B — ещё одна бомба.';
@@ -256,7 +267,7 @@ document.addEventListener('keyup',e=>{const k=KM[e.code];if(k)release(mode==1?0:
 $('m').onclick=()=>lobby();$('tomenu').onclick=()=>lobby();
 $('r').onclick=init;
 $('again').onclick=init;
-function view(on){['top','wrap','pads','hint'].forEach(id=>$(id).style.display=on?'':'none');$('ui').style.display=on?'none':'block';$('snow').style.display=on?'none':'block'}
+function view(on){['top','wrap','pads','hint'].forEach(id=>$(id).style.display=on?'':'none');$('ui').style.display=on?'none':'block';$('snow').style.display=on?'none':'block';document.body.classList.toggle('ig',!!on)}
 function start(){view(1);init();paused=0}
 function lobby(){
  paused=1;view(0);$('ov').style.display='none';
@@ -401,9 +412,9 @@ function tl(root){
  while(n=w.nextNode()){
   const pn=n.parentNode.nodeName;if(pn=='SCRIPT'||pn=='STYLE')continue;
   if(LG=='ru'){if(n._o!=null&&n.nodeValue!=n._o)n.nodeValue=n._o;continue}
-  const v=n.nodeValue;if(!/[а-яё]/i.test(v))continue;
-  let s=v;for(const [a,b] of PLD)s=s.split(a).join(b);
-  if(s!=v){if(n._o==null)n._o=v;n.nodeValue=s}
+  const v=n._o!=null?n._o:n.nodeValue;if(!/[а-яё]/i.test(v))continue;
+  let s=v;for(const [a,b] of (LG=='en'?ENL:PLD))s=s.split(a).join(b);
+  if(s!=n.nodeValue){if(n._o==null)n._o=v;n.nodeValue=s}
  }}
 let tq=0;new MutationObserver(()=>{if(!tq){tq=1;requestAnimationFrame(()=>{tq=0;tl(document.body)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* Rewarded ads. Ads.show is the ONE place to replace with a real ad SDK (e.g. AdMob in the Android app). cb(true) = reward earned. */
@@ -421,6 +432,8 @@ function watchAd(reward,done){
  Ads.show(ok=>{if(ok){S.ad.n++;S.ad.t=Date.now();S.coins+=reward;save();showScore();if(done)done()}})}
 $('dbl').onclick=()=>{const r=g.rw;watchAd(r,()=>{g.rw=0;$('dbl').style.display='none';$('msg').textContent='Награда удвоена: +'+r+' 🪙'})};
 PLD.push(['Тестовая реклама','Reklama testowa'],['Награда через','Nagroda za'],['за рекламу','za reklamę'],['На сегодня всё','Na dziś koniec'],['Удвоить награду','Podwój nagrodę'],['Награда удвоена:','Nagroda podwojona:']);PLD.sort((a,b)=>b[0].length-a[0].length);
+const ENL=Object.entries({'Ты — синий, бот — красный. На клавиатуре: WASD или стрелки, пробел — бомба.':'You are blue, the bot is red. Keyboard: WASD or arrows, space — bomb.',' R — длиннее взрыв, B — ещё одна бомба.':' R — longer blast, B — extra bomb.','Покупка дороже, чем выбить из кейса. Легендарные предметы только из кейсов.':'Buying costs more than pulling from a case. Legendary items come only from cases.','Подсветка опасных клеток':'Danger zone highlight','(нажми, чтобы переключить)':'(tap to toggle)','↑ проверь управление здесь':'↑ test the controls here','Кейсы и инвентарь':'Cases & inventory','Сколько кейсов открыть':'How many cases to open','Точно купить?':'Buy for sure?','Не хватает монет':'Not enough coins','только из кейсов':'cases only','Сложность бота':'Bot difficulty','Размер управления':'Controls size','Прозрачность, %':'Opacity, %','Нужно ещё':'Need more:','нужно побед:':'wins needed:','Размер бомбы':'Bomb size','Новая карта!':'New map!','Победа! +':'Victory! +','Бот победил':'The bot won','Кирпичный ад':'Brick Hell','Снежная поляна':'Snowy Glade','Конфетный мир':'Candy World','Legendary-кейс':'Legendary Case','Rare-кейс':'Rare Case','Бомж-кейс':'Hobo Case','Бомб-арена':'Bomb Arena',' — дубликат, +':' — duplicate, +',' — новое!':' — new!','Где бомба':'Bomb position','Необычный':'Uncommon','Эпический':'Epic','Легендарный':'Legendary','Крестовина':'D-pad','Джойстик':'Joystick','Настройки':'Settings','Ещё раунд':'Another round','Инвентарь':'Inventory','Сбросить':'Reset','Классика':'Classic','Пустошь':'Wasteland','Джунгли':'Jungle','Открыть':'Open','Карта 67':'Map 67','Магазин':'Shop','Помощь':'Help','включена':'on','выключена':'off','Капибара':'Capybara','Единорог':'Unicorn','Картошка':'Potato','Привидение':'Ghost','Оранжевый':'Orange','Фиолетовый':'Purple','Бирюзовый':'Teal','Обсидиан':'Obsidian','Галактика':'Galaxy','Платина':'Platinum','Лаймовая':'Lime','Забрать':'Collect','Понятно':'Got it','Подарок':'Gift','Шоколад':'Chocolate','Конфета':'Candy','Фигурка':'Shape','Коробки':'Crates','Ниндзя':'Ninja','Пантера':'Panther','Обычный':'Common','Средний':'Medium','Сложный':'Hard','Лёгкий':'Easy','Жёлтый':'Yellow','Зелёный':'Green','Розовый':'Pink','Чёрная':'Black','Чёрный':'Black','Золотая':'Golden','Золотой':'Golden','Ледяная':'Icy','Квадрат':'Square','Пончик':'Donut','Вулкан':'Volcano','Токсик':'Toxic','Плазма':'Plasma','Космос':'Space','Радуга':'Rainbow','Звезда':'Star','Кирпич':'Brick','Золото':'Gold','Санта':'Santa','Клоун':'Clown','Робот':'Robot','Дракон':'Dragon','Зомби':'Zombie','Пикми':'Pickme','Тигр':'Tiger','Банан':'Banana','Арбуз':'Watermelon','Пицца':'Pizza','Алмаз':'Diamond','Закат':'Sunset','Демон':'Demon','Белый':'White','Синий':'Blue','Алый':'Scarlet','Серебро':'Silver','Круг':'Circle','Ромб':'Rhombus','Взрыв':'Blast','Цвет':'Color','Скин':'Skin','Бомба':'Bomb','Огонь':'Fire','Лёд':'Ice','Лава':'Lava','Неон':'Neon','Лего':'Blocks','Сыр':'Cheese','Карта':'Map','есть':'owned','Кейсы':'Cases','Играть':'Play','Заново':'Restart','Меню':'Menu','Назад':'Back','Купить':'Buy','Отмена':'Cancel','Ничья!':'Draw!','Справа':'Right','Слева':'Left','В меню':'To menu','надето':'equipped','жизней:':'lives:','победа:':'win:','побед:':'wins:',' за ':' for ','Тип':'Type','Тестовая реклама':'Test ad','Награда через':'Reward in','за рекламу':'for an ad','На сегодня всё':'No more for today','Удвоить награду':'Double the reward','Награда удвоена:':'Reward doubled:','Язык / Język':'Language / Język'}).sort((a,b)=>b[0].length-a[0].length);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('pads').style.display!='none')pads()},250)});
 pads();init();lobby();tl(document.body);
 let last=performance.now();
 (function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(!paused)update(dt);draw();requestAnimationFrame(loop)})(last);
